@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  lottery-random:
+    build: .
+    ports:
+      - "8080:80"
+    container_name: lottery-random
+    restart: unless-stopped

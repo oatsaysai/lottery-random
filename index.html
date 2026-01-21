@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สุ่มหวย - Lottery Random</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎰 สุ่มหวย</h1>
+            <p>Lottery Random Generator</p>
+        </header>
+
+        <div class="lottery-display">
+            <div id="numbersContainer" class="numbers-container">
+                <!-- Numbers will be dynamically generated here -->
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="length-buttons">
+                <button class="btn btn-primary" onclick="generateNumber(2)">
+                    <span class="btn-icon">🎲</span>
+                    สุ่ม 2 หลัก
+                </button>
+                <button class="btn btn-primary" onclick="generateNumber(3)">
+                    <span class="btn-icon">🎲</span>
+                    สุ่ม 3 หลัก
+                </button>
+                <button class="btn btn-primary" onclick="generateNumber(6)">
+                    <span class="btn-icon">🎲</span>
+                    สุ่ม 6 หลัก
+                </button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="clearNumbers()">
+                    <span class="btn-icon">🗑️</span>
+                    ล้าง
+                </button>
+                <button class="btn btn-secondary" onclick="toggleConfig()">
+                    <span class="btn-icon">⚙️</span>
+                    ตั้งค่า
+                </button>
+            </div>
+        </div>
+
+        <div id="configPanel" class="config-panel">
+            <h3>⚙️ ตั้งค่า Configuration</h3>
+            <div class="config-item">
+                <label>
+                    <input type="checkbox" id="animationToggle" checked>
+                    เปิดใช้แอนิเมชัน (Enable Animation)
+                </label>
+            </div>
+            <div class="config-item">
+                <label>
+                    <input type="checkbox" id="soundToggle" checked>
+                    เปิดใช้เสียง (Enable Sound)
+                </label>
+            </div>
+            <div class="config-item">
+                <label for="themeSelect">ธีม (Theme):</label>
+                <select id="themeSelect" onchange="changeTheme(this.value)">
+                    <option value="default">ค่าเริ่มต้น (Default)</option>
+                    <option value="dark">มืด (Dark)</option>
+                    <option value="gold">ทอง (Gold)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="history">
+            <h3>📜 ประวัติการสุ่ม History</h3>
+            <div id="historyList" class="history-list">
+                <p class="empty-message">ยังไม่มีการสุ่ม</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
